@@ -4,17 +4,9 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitInstance {
-    private const val baseUrl = "https://api.weatherapi.com";
-
-
-    private fun getInstance(): Retrofit{
-        return Retrofit.Builder()
-            .baseUrl("https://jsonplaceholder.typicode.com/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-
-
-    }
-    val weatherApi : WeatherApi = getInstance().create(WeatherApi::class.java)
-
+    val weatherApi: WeatherApi = Retrofit.Builder()
+        .baseUrl("https://api.weatherapi.com/")
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(WeatherApi::class.java)
 }

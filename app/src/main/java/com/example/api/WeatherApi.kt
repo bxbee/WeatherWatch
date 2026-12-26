@@ -1,6 +1,5 @@
 package com.example.api
 
-import com.example.weather.ui.WeatherViewModels
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
@@ -11,7 +10,7 @@ interface WeatherApi {
     suspend fun getCurrentWeather(
         @Query("key") apiKey: String,
         @Query("q") city: String,
-    ): Response<WeatherViewModels>
+    ): Response<WeatherModel>
 
 
 }
