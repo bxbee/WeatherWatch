@@ -1,5 +1,7 @@
 package com.example.api
 
+import com.example.weather.BuildConfig
+
 object Constant {
-    val apikey ="ecd6a268ab7b4001972195941251710"
+    val apikey = BuildConfig.WEATHER_API_KEY
 }

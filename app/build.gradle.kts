@@ -1,10 +1,17 @@
-import org.gradle.internal.impldep.org.apache.commons.lang3.ArrayUtils.insert
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
+
+val localProperties = Properties()
+val localFile = rootProject.file("local.properties")
+if (localFile.exists()) {
+    localFile.inputStream().use { localProperties.load(it) }
+}
+val weatherKey = localProperties.getProperty("WEATHER_API_KEY", "").trim()
 
 android {
     namespace = "com.example.weather"
@@ -16,6 +23,7 @@ android {
         applicationId = "com.example.weather"
         minSdk = 24
         targetSdk = 36
+        buildConfigField("String", "WEATHER_API_KEY", "\"$weatherKey\"")
         versionCode = 1
         versionName = "1.0"
 
@@ -40,6 +48,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -52,6 +61,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation("androidx.compose.material:material-icons-core")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4")
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     testImplementation(libs.junit)
